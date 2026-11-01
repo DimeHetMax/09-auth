@@ -1,4 +1,5 @@
-import { fetchNotes } from '@/lib/api/clientApi';
+// import { fetchNotes } from '@/lib/api/clientApi';
+import { fetchNotes } from '@/lib/api/serverApi';
 import { QueryClient, HydrationBoundary, dehydrate } from '@tanstack/react-query';
 import NoteSlugClient from './Notes.client';
 import { Metadata } from 'next';

@@ -1,11 +1,13 @@
-'use client';
+// 'use client';
 import Link from 'next/link';
 import css from './ProfilePage.module.css';
-import { useAuthStore } from '@/lib/store/authStore';
+// import { useAuthStore } from '@/lib/store/authStore';
+import { getServerMe } from '@/lib/api/serverApi';
 import Image from 'next/image';
 
-const Profile = () => {
-  const user = useAuthStore(state => state.user);
+const Profile = async() => {
+    const user = await getServerMe();
+  // const user = useAuthStore(state => state.user);
   if (!user) {
     return <p>Профиль недоступен или ещё загружается.</p>;
   }

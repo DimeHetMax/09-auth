@@ -2,7 +2,9 @@
 import { useQuery } from '@tanstack/react-query';
 import { useRouter } from 'next/navigation';
 import css from './NotePreviewClient.module.css';
-import { getNoteById } from '@/lib/api/api';
+import { fetchNoteById } from '@/lib/api/clientApi';
+
+// import { fetchNoteById } from '@/lib/api/serverApi';
 import { useParams } from 'next/navigation';
 import ModalPreview from '@/components/ModalPreview/ModalPreview';
 
@@ -11,7 +13,7 @@ const NotePreviewClient = () => {
   const { id } = useParams<{ id: string }>();
   const { data, isError, isLoading } = useQuery({
     queryKey: ['note', id],
-    queryFn: () => getNoteById(id),
+    queryFn: () => fetchNoteById(id),
     refetchOnMount: false,
   });
 
