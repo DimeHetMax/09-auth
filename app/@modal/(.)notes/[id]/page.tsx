@@ -1,6 +1,6 @@
 import { QueryClient, HydrationBoundary, dehydrate } from '@tanstack/react-query';
 import NotePreviewClient from './NotePreview.client';
-import { getNoteById } from '@/lib/api';
+import { getNoteById } from '@/lib/api/api';
 import { Metadata } from 'next';
 type Props = {
   params: Promise<{ id: string }>;

@@ -1,8 +1,8 @@
 'use client'
 import css from "./NoteList.module.css";
-import type { Note } from "../../types/note";
+import type { Note } from "@/types/note";
 import Link from "next/link";
-import { deleteNote } from "@/lib/api";
+import { deleteNote } from "@/lib/api/clientApi";
 import { useMutation , useQueryClient} from "@tanstack/react-query";
 interface NoteListProps {
   notes: Note[];

@@ -2,7 +2,7 @@
 import { useQuery } from '@tanstack/react-query';
 import { useRouter } from 'next/navigation';
 import css from './NotePreviewClient.module.css';
-import { getNoteById } from '@/lib/api';
+import { getNoteById } from '@/lib/api/api';
 import { useParams } from 'next/navigation';
 import ModalPreview from '@/components/ModalPreview/ModalPreview';
 
