@@ -1,13 +1,38 @@
-// 'use client';
 import Link from 'next/link';
 import css from './ProfilePage.module.css';
-// import { useAuthStore } from '@/lib/store/authStore';
 import { getServerMe } from '@/lib/api/serverApi';
 import Image from 'next/image';
+import { Metadata } from 'next';
+
+// export const metadata: Metadata = {
+//   title: 'User Profile',
+//   description: 'User Profile',
+// };
+
+export async function generateMetadata(): Promise<Metadata> {
+  const user = await getServerMe();
+  return {
+    title: `Profile: ${user.username}`,
+    description: "User profile",
+    openGraph: {
+      title: `Profile: ${user.username}`,
+      description: "User profile",
+      url: `https://09-authh.vercel.app/profile`,
+      siteName: 'NoteHub',
+      images: [
+        {
+          url: 'https://ac.goit.global/fullstack/react/notehub-og-meta.jpg',
+          width: 1200,
+          height: 630,
+          alt: `${user.avatar}`,
+        },
+      ],
+    },
+  };
+}
 
 const Profile = async() => {
     const user = await getServerMe();
-  // const user = useAuthStore(state => state.user);
   if (!user) {
     return <p>Профиль недоступен или ещё загружается.</p>;
   }

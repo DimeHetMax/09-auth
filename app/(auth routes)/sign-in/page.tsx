@@ -20,7 +20,7 @@ const SignIn = () => {
       console.log(response);
       if (response) {
         setUser(response)
-        router.push('profile');
+        router.push('/profile');
       } else {
         setError('Invalid email or password');
       }

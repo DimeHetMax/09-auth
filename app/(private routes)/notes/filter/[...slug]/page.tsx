@@ -17,7 +17,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
     openGraph: {
       title:`${tag} Note`,
       description: `${tag} Note`,
-      url: `https://notehub.com/notes/filter/${tag}`,
+      url: `https://09-authh.vercel.app/notes/filter/${tag}`,
       siteName: 'NoteHub',
       images: [
         {
