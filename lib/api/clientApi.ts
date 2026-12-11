@@ -67,4 +67,7 @@ export const getMe = async () => {
   const { data } = await nextServer.get<User>('/users/me');
   return data;
 };
-export const updateMe = async () => {};
+export const updateMe = async (body: Partial<User>):Promise<User> => {
+   const { data } = await nextServer.patch<User>('/users/me', body);
+  return data;
+};

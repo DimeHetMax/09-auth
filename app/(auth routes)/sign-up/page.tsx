@@ -11,24 +11,22 @@ import css from './SignUpPage.module.css';
 const SignUp = () => {
   const router = useRouter();
   const [error, setError] = useState('');
-    const setUser = useAuthStore((state) => state.setUser)
+  const setUser = useAuthStore(state => state.setUser);
 
   const handleSubmit = async (formData: FormData) => {
     try {
       const formValues = Object.fromEntries(formData) as RegisterRequest;
       const response = await register(formValues);
       if (response) {
-         setUser(response)
+        console.log("registration response==>",response);
+        setUser(response);
         router.push('/profile');
       } else {
         setError('Invalid email or password');
       }
     } catch (error) {
-      setError(
-        (error as ApiError).response?.data?.error ??
-          (error as ApiError).message ??
-          'Oops... some error'
-      );
+      const err = error as ApiError;
+      setError(err.response?.data?.error ?? err.message ?? 'Oops... some error');
     }
   };
 
@@ -52,7 +50,7 @@ const SignUp = () => {
           </button>
         </div>
 
-       {error && <p className={css.error}>{error}</p>} 
+        {error && <p className={css.error}>{error}</p>}
       </form>
     </main>
   );

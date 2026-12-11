@@ -25,11 +25,11 @@ export async function PATCH(req: NextRequest) {
   const cookieStore = await cookies();
   const body = await req.json();
   try {
-    const response = await api.patch('/users/me', {
+    const response = await api.patch('/users/me', body, {
+     
       headers: {
         Cookie: cookieStore.toString(),
       },
-      body,
     });
     return NextResponse.json(response.data);
   } catch (error) {
