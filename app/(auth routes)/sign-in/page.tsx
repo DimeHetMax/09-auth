@@ -2,24 +2,32 @@
 
 import { useState } from 'react';
 import { useRouter } from 'next/navigation';
-import { login, LoginRequest } from '@/lib/api/clientApi';
+import { login } from '@/lib/api/clientApi';
 import { useAuthStore } from '@/lib/store/authStore';
 import { ApiError } from '@/app/api/api';
-
+import { z } from 'zod';
+import { AuthSchema } from '@/userSchema';
 import css from './SignInPage.module.css';
 
 const SignIn = () => {
   const router = useRouter();
   const [error, setError] = useState('');
-   const setUser = useAuthStore((state) => state.setUser)
+  const [errors, setErrors] = useState<Record<string, string[]>>({});
+  const setUser = useAuthStore(state => state.setUser);
 
   const handleSubmit = async (formData: FormData) => {
     try {
-      const formValues = Object.fromEntries(formData) as LoginRequest;
-      const response = await login(formValues);
-      console.log(response);
+      const formValues = Object.fromEntries(formData);
+      const parsed = AuthSchema.safeParse(formValues);
+      if (!parsed.success) {
+        const errors = z.flattenError(parsed.error).fieldErrors;
+        setErrors(errors);
+        return;
+      }
+      setErrors({});
+      const response = await login(parsed.data);
       if (response) {
-        setUser(response)
+        setUser(response);
         router.push('/profile');
       } else {
         setError('Invalid email or password');
@@ -32,7 +40,6 @@ const SignIn = () => {
       );
     }
   };
-
   return (
     <main className={css.mainContent}>
       <form className={css.form} action={handleSubmit}>
@@ -41,11 +48,13 @@ const SignIn = () => {
         <div className={css.formGroup}>
           <label htmlFor="email">Email</label>
           <input id="email" type="email" name="email" className={css.input} required />
+           {errors && errors?.email && <p className={css.error}>{errors?.email[0]}</p>}
         </div>
 
         <div className={css.formGroup}>
           <label htmlFor="password">Password</label>
           <input id="password" type="password" name="password" className={css.input} required />
+          {errors && errors?.password && <p className={css.error}>{errors?.password[0]}</p>}
         </div>
 
         <div className={css.actions}>
@@ -54,7 +63,8 @@ const SignIn = () => {
           </button>
         </div>
 
-       {error && <p className={css.error}>{error}</p>} 
+        {error && <p className={css.error}>{error}</p>}
+       
       </form>
     </main>
   );

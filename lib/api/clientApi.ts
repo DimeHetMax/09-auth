@@ -1,7 +1,7 @@
 import { nextServer } from './api';
 import type { Note, CreateNewNote } from '@/types/note';
 import type { User } from '@/types/user';
-
+import type { RegisterInput } from '@/userSchema';
 interface FetchNotesResponse {
   notes: Note[];
   totalPages: number;
@@ -36,10 +36,7 @@ export const deleteNote = async (id: string): Promise<Note> => {
   return response.data;
 };
 
-export type RegisterRequest = {
-  email: string;
-  password: string;
-};
+export type RegisterRequest = RegisterInput;
 export const register = async (data: RegisterRequest) => {
   const res = await nextServer.post<User>('/auth/register', data);
   return res.data;

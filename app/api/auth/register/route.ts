@@ -4,12 +4,24 @@ import { cookies } from 'next/headers';
 import { parseSetCookie } from 'cookie';
 import { isAxiosError } from 'axios';
 import { logErrorResponse } from '../../_utils/utils';
+import { z } from 'zod';
+import { AuthSchema } from '@/userSchema';
 
 export async function POST(req: NextRequest) {
   try {
     const body = await req.json();
-
-    const apiRes = await api.post('auth/register', body);
+    const parsed = AuthSchema.safeParse(body);
+    if (!parsed.success) {
+      const fieldErrors = z.flattenError(parsed.error).fieldErrors;
+      return NextResponse.json(
+        {
+          error: 'Check email or password',
+          fieldErrors,
+        },
+        { status: 400 }
+      );
+    }
+    const apiRes = await api.post('auth/register', parsed.data);
 
     const cookieStore = await cookies();
     const setCookie = apiRes.headers['set-cookie'];
@@ -28,17 +40,17 @@ export async function POST(req: NextRequest) {
 
     return NextResponse.json({ error: 'Unauthorized' }, { status: 401 });
   } catch (error) {
+    if (error instanceof SyntaxError) {
+      return NextResponse.json({ error: 'Invalid JSON' }, { status: 400 });
+    }
     if (isAxiosError(error)) {
       logErrorResponse(error.response?.data);
       return NextResponse.json(
         { error: error.message, response: error.response?.data },
-        { status: error.status }
+        { status: error.response?.status ?? 502 }
       );
     }
     logErrorResponse({ message: (error as Error).message });
-    return NextResponse.json(
-      { error: 'Internal Server Error' },
-      { status: 500 }
-    );
+    return NextResponse.json({ error: 'Internal Server Error' }, { status: 500 });
   }
 }
